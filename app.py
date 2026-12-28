@@ -130,6 +130,9 @@ st.markdown(f"""
   --app-bg: var(--background-color);
   --app-surface: var(--secondary-background-color);
   --app-text: var(--text-color);
+  --surface-tint: color-mix(in srgb, var(--accent) 9%, var(--secondary-background-color));
+  --surface-tint-strong: color-mix(in srgb, var(--accent) 16%, var(--secondary-background-color));
+  --theme-border: color-mix(in srgb, var(--accent) 34%, var(--text-color) 12%);
   --app-primary: var(--primary-color);
 }}
 
@@ -146,15 +149,15 @@ html, body, [class*="css"] {{
   max-width: 1600px;
 }}
 [data-testid="stSidebar"] {{
-  background: var(--app-surface);
-  border-right: 1px solid color-mix(in srgb, var(--app-text) 16%, transparent);
+  background: linear-gradient(180deg, var(--surface-tint-strong), var(--app-surface));
+  border-right: 1px solid var(--theme-border);
 }}
 [data-testid="stSidebar"] * {{
   color: var(--app-text);
 }}
 [data-testid="stMetric"] {{
-  background: var(--app-surface);
-  border: 1px solid color-mix(in srgb, var(--app-text) 16%, transparent);
+  background: linear-gradient(145deg, var(--surface-tint-strong), var(--app-surface));
+  border: 1px solid var(--theme-border);
   padding: 17px 18px;
   border-radius: 16px;
   box-shadow: 0 5px 18px rgba(0,0,0,.06);
@@ -216,8 +219,8 @@ p, label, .stMarkdown, [data-testid="stCaptionContainer"] {{
   white-space: nowrap;
 }}
 .panel {{
-  background: var(--app-surface);
-  border: 1px solid color-mix(in srgb, var(--app-text) 14%, transparent);
+  background: linear-gradient(145deg, var(--surface-tint), var(--app-surface));
+  border: 1px solid var(--theme-border);
   border-radius: 17px;
   padding: 19px 20px;
   margin: 8px 0 15px;
@@ -236,10 +239,12 @@ div[data-testid="stTabs"] button[aria-selected="true"] {{
   border-radius: 10px;
   border: 1px solid var(--accent);
   font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 13%, var(--secondary-background-color));
+  color: var(--text-color);
 }}
 /* Static, non-editable tables: theme-aware and visually integrated. */
 [data-testid="stTable"] {{
-  border: 1px solid color-mix(in srgb, var(--app-text) 16%, transparent);
+  border: 1px solid var(--theme-border);
   border-radius: 14px;
   overflow: hidden;
   background: var(--app-surface);
@@ -262,7 +267,17 @@ div[data-testid="stTabs"] button[aria-selected="true"] {{
 [data-testid="stTable"] tbody tr:nth-child(even) td {{
   background: color-mix(in srgb, var(--accent) 5%, var(--app-surface)) !important;
 }}
-hr {{ border-color: color-mix(in srgb, var(--app-text) 18%, transparent); }}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+  border-color: var(--theme-border);
+  background: var(--surface-tint);
+}}
+[data-testid="stSelectbox"] [data-baseweb="select"] * {{
+  color: var(--app-text);
+}}
+[data-testid="stRadio"] label, [data-testid="stCheckbox"] label {{
+  color: var(--app-text) !important;
+}}
+hr {{ border-color: var(--theme-border); }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -626,11 +641,7 @@ with tab_overview:
         for split_name in SPLITS
     ])
 
-    st.table(
-        inventory_df,
-        use_container_width=True,
-        hide_index=True
-    )
+    st.table(inventory_df)
 
     st.markdown("#### Land-cover classification")
 
@@ -741,14 +752,10 @@ with tab_explorer:
                 use_container_width=True
             )
 
-        st.table(
-            df.style.format({
-                "Pixels": "{:,.0f}",
-                "Coverage (%)": "{:.2f}%"
-            }),
-            use_container_width=True,
-            hide_index=True
-        )
+        st.table(df.style.format({
+            "Pixels": "{:,.0f}",
+            "Coverage (%)": "{:.2f}%"
+        }))
 
         st.caption(
             f"Valid labelled pixels: {valid_pixels:,}. "
@@ -915,14 +922,10 @@ with tab_ai:
                     use_container_width=True
                 )
 
-            st.table(
-                prediction_df.style.format({
-                    "Pixels": "{:,.0f}",
-                    "Coverage (%)": "{:.2f}%"
-                }),
-                use_container_width=True,
-                hide_index=True
-            )
+            st.table(prediction_df.style.format({
+                "Pixels": "{:,.0f}",
+                "Coverage (%)": "{:.2f}%"
+            }))
 
             if model_choice == "Tuned model" and split_ai == "test":
                 st.caption(
@@ -1060,14 +1063,10 @@ with tab_coverage:
                     use_container_width=True
                 )
 
-            st.table(
-                coverage_df.style.format({
-                    "Pixels": "{:,.0f}",
-                    "Coverage (%)": "{:.2f}%"
-                }),
-                use_container_width=True,
-                hide_index=True
-            )
+            st.table(coverage_df.style.format({
+                "Pixels": "{:,.0f}",
+                "Coverage (%)": "{:.2f}%"
+            }))
 
             csv_data = coverage_df.to_csv(
                 index=False
@@ -1155,18 +1154,14 @@ with tab_model:
 
             st.markdown("#### Per-class test performance")
 
-            st.table(
-                class_metrics.style.format({
-                    "IoU": "{:.2%}",
-                    "Precision": "{:.2%}",
-                    "Recall": "{:.2%}",
-                    "F1-score": "{:.2%}",
-                    "Truth": "{:,.0f}",
-                    "Predicted": "{:,.0f}"
-                }),
-                use_container_width=True,
-                hide_index=True
-            )
+            st.table(class_metrics.style.format({
+                "IoU": "{:.2%}",
+                "Precision": "{:.2%}",
+                "Recall": "{:.2%}",
+                "F1-score": "{:.2%}",
+                "Truth": "{:,.0f}",
+                "Predicted": "{:,.0f}"
+            }))
 
             st.caption(
                 "Class-level scores are reported as supplied "
@@ -1209,19 +1204,15 @@ with tab_model:
 
             st.markdown("#### Training experiment comparison")
 
-            st.table(
-                validation_runs.style.format({
-                    "train_ce": "{:.4f}",
-                    "val_ce": "{:.4f}",
-                    "mIoU": "{:.2%}",
-                    "Precision": "{:.2%}",
-                    "Recall": "{:.2%}",
-                    "F1": "{:.2%}",
-                    "PixelAccuracy": "{:.2%}"
-                }),
-                use_container_width=True,
-                hide_index=True
-            )
+            st.table(validation_runs.style.format({
+                "train_ce": "{:.4f}",
+                "val_ce": "{:.4f}",
+                "mIoU": "{:.2%}",
+                "Precision": "{:.2%}",
+                "Recall": "{:.2%}",
+                "F1": "{:.2%}",
+                "PixelAccuracy": "{:.2%}"
+            }))
 
     else:
         st.warning(
@@ -1297,11 +1288,7 @@ with tab_model:
             "#### Classes observed in baseline validation predictions"
         )
 
-        st.table(
-            pd.DataFrame(baseline_rows),
-            use_container_width=True,
-            hide_index=True
-        )
+        st.table(pd.DataFrame(baseline_rows))
 
     else:
         st.caption(
