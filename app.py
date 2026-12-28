@@ -66,76 +66,49 @@ EXPECTED = {
 
 
 # ============================================================
-# CUSTOMISABLE VISUAL THEME
+# ============================================================
+# CUSTOMISABLE COLOUR PALETTE
+# Light/Dark appearance is controlled by Streamlit Settings.
 # ============================================================
 
 THEMES = {
     "Forest Green": {
-        "accent": "#A8D86C", "accent_strong": "#78B83F",
-        "bg": "#0B1512", "surface": "#12231C", "surface_alt": "#193126",
-        "sidebar": "#0D211A", "text": "#F1F7F2", "muted": "#A9BDB0",
-        "border": "#2B4939", "hero1": "#1B4934", "hero2": "#10271F",
-        "table_head": "#1B382B", "row_alt": "#14291F",
+        "accent": "#78B83F", "accent_soft": "#D8EDC2",
+        "hero1": "#174B35", "hero2": "#0E2B21",
+        "plot_grid": "#D5E0D7", "plot_text": "#263A2D",
     },
     "Emerald & Ivory": {
-        "accent": "#C6A45A", "accent_strong": "#A9853E",
-        "bg": "#F5F4EF", "surface": "#FFFFFF", "surface_alt": "#F0F2EB",
-        "sidebar": "#E9EEE5", "text": "#1C2B24", "muted": "#66766C",
-        "border": "#D7DED4", "hero1": "#145B45", "hero2": "#173D32",
-        "table_head": "#E7EEE7", "row_alt": "#F5F7F2",
+        "accent": "#A9853E", "accent_soft": "#F1E5C9",
+        "hero1": "#17634B", "hero2": "#123B30",
+        "plot_grid": "#DCDDD3", "plot_text": "#2B382F",
     },
     "Ocean Teal": {
-        "accent": "#54D6C5", "accent_strong": "#20A99A",
-        "bg": "#0B1720", "surface": "#122631", "surface_alt": "#193440",
-        "sidebar": "#10232D", "text": "#EDF8F8", "muted": "#A6C0C5",
-        "border": "#2B4B55", "hero1": "#125A61", "hero2": "#142E3B",
-        "table_head": "#1B3B45", "row_alt": "#162E38",
+        "accent": "#159E96", "accent_soft": "#C8EFEB",
+        "hero1": "#12616A", "hero2": "#143746",
+        "plot_grid": "#D2E2E5", "plot_text": "#243A42",
     },
     "Sage & Stone": {
-        "accent": "#829B75", "accent_strong": "#647F58",
-        "bg": "#F2F1E9", "surface": "#FFFFFF", "surface_alt": "#E9EADF",
-        "sidebar": "#E7E9DE", "text": "#283329", "muted": "#687365",
-        "border": "#D4D9CC", "hero1": "#536B51", "hero2": "#35483B",
-        "table_head": "#E5EADF", "row_alt": "#F5F6F0",
+        "accent": "#718B63", "accent_soft": "#DDE7D5",
+        "hero1": "#586F52", "hero2": "#35483B",
+        "plot_grid": "#DADFD4", "plot_text": "#303C31",
     },
     "Midnight Green": {
-        "accent": "#D0A66A", "accent_strong": "#B9874C",
-        "bg": "#101413", "surface": "#1A2220", "surface_alt": "#232E2A",
-        "sidebar": "#151E1B", "text": "#F2F5F2", "muted": "#B0BDB5",
-        "border": "#3A4941", "hero1": "#234638", "hero2": "#182A23",
-        "table_head": "#293A32", "row_alt": "#202B26",
+        "accent": "#B9874C", "accent_soft": "#F0DFC6",
+        "hero1": "#244B3B", "hero2": "#172B24",
+        "plot_grid": "#D8DED9", "plot_text": "#28372F",
     },
 }
 
 if "dashboard_theme" not in st.session_state:
     st.session_state.dashboard_theme = "Forest Green"
-if "dashboard_mode" not in st.session_state:
-    st.session_state.dashboard_mode = "Dark"
 
-st.sidebar.markdown("### Appearance")
+st.sidebar.markdown("### Dashboard appearance")
 selected_theme_name = st.sidebar.selectbox(
     "Colour palette",
     list(THEMES.keys()),
-    index=list(THEMES.keys()).index(st.session_state.dashboard_theme),
     key="dashboard_theme",
 )
-selected_mode = st.sidebar.radio(
-    "Display mode",
-    ["Dark", "Light"],
-    horizontal=True,
-    key="dashboard_mode",
-)
-THEME = THEMES[selected_theme_name].copy()
-
-# Display mode changes the neutral surfaces while retaining the chosen accent.
-if selected_mode == "Light":
-    light_overrides = {
-        "bg": "#F4F6F2", "surface": "#FFFFFF", "surface_alt": "#EDF1EB",
-        "sidebar": "#E8EEE7", "text": "#1C2A22", "muted": "#65756A",
-        "border": "#D5DED5", "table_head": "#E6EEE7", "row_alt": "#F5F8F4",
-    }
-    THEME.update(light_overrides)
-
+THEME = THEMES[selected_theme_name]
 
 # ============================================================
 # DESIGN
@@ -146,27 +119,26 @@ st.markdown(f"""
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
 :root {{
-  --bg: {THEME["bg"]};
-  --surface: {THEME["surface"]};
-  --surface-alt: {THEME["surface_alt"]};
-  --sidebar: {THEME["sidebar"]};
-  --text: {THEME["text"]};
-  --muted: {THEME["muted"]};
   --accent: {THEME["accent"]};
-  --accent-strong: {THEME["accent_strong"]};
-  --border: {THEME["border"]};
+  --accent-soft: {THEME["accent_soft"]};
   --hero1: {THEME["hero1"]};
   --hero2: {THEME["hero2"]};
-  --table-head: {THEME["table_head"]};
-  --row-alt: {THEME["row_alt"]};
+  --plot-grid: {THEME["plot_grid"]};
+  --plot-text: {THEME["plot_text"]};
+  /* Use Streamlit's native theme variables so Settings > Theme controls
+     all foregrounds, surfaces and contrast consistently. */
+  --app-bg: var(--background-color);
+  --app-surface: var(--secondary-background-color);
+  --app-text: var(--text-color);
+  --app-primary: var(--primary-color);
 }}
 
 html, body, [class*="css"] {{
   font-family: 'DM Sans', sans-serif;
 }}
 .stApp {{
-  background: var(--bg);
-  color: var(--text);
+  background: var(--app-bg);
+  color: var(--app-text);
 }}
 .block-container {{
   padding-top: 1.5rem;
@@ -174,37 +146,37 @@ html, body, [class*="css"] {{
   max-width: 1600px;
 }}
 [data-testid="stSidebar"] {{
-  background: var(--sidebar);
-  border-right: 1px solid var(--border);
+  background: var(--app-surface);
+  border-right: 1px solid color-mix(in srgb, var(--app-text) 16%, transparent);
 }}
 [data-testid="stSidebar"] * {{
-  color: var(--text);
+  color: var(--app-text);
 }}
 [data-testid="stMetric"] {{
-  background: linear-gradient(145deg, var(--surface-alt), var(--surface));
-  border: 1px solid var(--border);
+  background: var(--app-surface);
+  border: 1px solid color-mix(in srgb, var(--app-text) 16%, transparent);
   padding: 17px 18px;
   border-radius: 16px;
-  box-shadow: 0 5px 18px rgba(0,0,0,.08);
+  box-shadow: 0 5px 18px rgba(0,0,0,.06);
 }}
-[data-testid="stMetricLabel"] {{ color: var(--muted) !important; }}
+[data-testid="stMetricLabel"] {{ color: var(--app-text) !important; opacity: .72; }}
 [data-testid="stMetricValue"] {{
-  color: var(--text) !important;
+  color: var(--app-text) !important;
   font-family: Manrope, sans-serif;
   font-weight: 800;
 }}
 h1, h2, h3, h4 {{
   font-family: Manrope, sans-serif;
-  color: var(--text);
+  color: var(--app-text);
   letter-spacing: -.025em;
 }}
 p, label, .stMarkdown, [data-testid="stCaptionContainer"] {{
-  color: var(--text);
+  color: var(--app-text);
 }}
-.stCaption, [data-testid="stCaptionContainer"] p {{ color: var(--muted) !important; }}
+[data-testid="stCaptionContainer"] p {{ opacity: .72; }}
 .hero {{
   padding: 30px 32px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
   border-radius: 22px;
   background: linear-gradient(115deg, var(--hero1), var(--hero2));
   margin-bottom: 22px;
@@ -218,24 +190,24 @@ p, label, .stMarkdown, [data-testid="stCaptionContainer"] {{
   flex-wrap: wrap;
 }}
 .hero-kicker, .section-kicker {{
-  color: var(--accent);
+  color: var(--accent-soft);
   text-transform: uppercase;
   letter-spacing: .15em;
   font-size: 11px;
   font-weight: 700;
 }}
 .hero-title {{
-  color: #FFFFFF;
+  color: #FFFFFF !important;
   font-family: Manrope, sans-serif;
   font-size: clamp(27px, 3vw, 36px);
   font-weight: 800;
   margin: 8px 0 6px;
 }}
-.hero p {{ color: #E0EBE3; margin: 0; max-width: 850px; }}
+.hero p {{ color: #F0F7F2 !important; margin: 0; max-width: 850px; }}
 .group-label {{
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  background: rgba(255,255,255,.07);
+  color: #FFFFFF;
+  border: 1px solid var(--accent-soft);
+  background: rgba(255,255,255,.10);
   padding: 9px 14px;
   border-radius: 10px;
   font-size: 11px;
@@ -244,52 +216,53 @@ p, label, .stMarkdown, [data-testid="stCaptionContainer"] {{
   white-space: nowrap;
 }}
 .panel {{
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--app-surface);
+  border: 1px solid color-mix(in srgb, var(--app-text) 14%, transparent);
   border-radius: 17px;
   padding: 19px 20px;
   margin: 8px 0 15px;
-  box-shadow: 0 5px 18px rgba(0,0,0,.06);
+  box-shadow: 0 5px 18px rgba(0,0,0,.05);
 }}
-.small-muted {{ color: var(--muted); font-size: 13px; }}
+.small-muted {{ color: var(--app-text); opacity: .72; font-size: 13px; }}
 div[data-testid="stTabs"] button {{
   font-weight: 700;
   border-radius: 10px 10px 0 0;
 }}
 div[data-testid="stTabs"] button[aria-selected="true"] {{
-  color: var(--accent-strong) !important;
-  border-bottom-color: var(--accent-strong) !important;
+  color: var(--accent) !important;
+  border-bottom-color: var(--accent) !important;
 }}
 .stButton button, .stDownloadButton button {{
   border-radius: 10px;
-  border: 1px solid var(--accent-strong);
+  border: 1px solid var(--accent);
   font-weight: 700;
 }}
-[data-testid="stDataFrame"], [data-testid="stTable"] {{
-  border: 1px solid var(--border);
+/* Static, non-editable tables: theme-aware and visually integrated. */
+[data-testid="stTable"] {{
+  border: 1px solid color-mix(in srgb, var(--app-text) 16%, transparent);
   border-radius: 14px;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--app-surface);
 }}
-[data-testid="stDataFrame"] [role="columnheader"] {{
-  background: var(--table-head) !important;
-  color: var(--text) !important;
+[data-testid="stTable"] table {{
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  width: 100%;
+}}
+[data-testid="stTable"] thead th {{
+  background: color-mix(in srgb, var(--accent) 16%, var(--app-surface)) !important;
+  color: var(--app-text) !important;
   font-weight: 700 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--app-text) 18%, transparent) !important;
 }}
-[data-testid="stDataFrame"] [role="gridcell"] {{
-  color: var(--text) !important;
-  border-color: var(--border) !important;
+[data-testid="stTable"] tbody td {{
+  color: var(--app-text) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--app-text) 10%, transparent) !important;
 }}
-[data-testid="stDataFrame"] [role="row"]:nth-child(even) [role="gridcell"] {{
-  background: var(--row-alt);
+[data-testid="stTable"] tbody tr:nth-child(even) td {{
+  background: color-mix(in srgb, var(--accent) 5%, var(--app-surface)) !important;
 }}
-[data-testid="stDataFrame"] [role="row"]:hover [role="gridcell"] {{
-  background: var(--surface-alt) !important;
-}}
-[data-testid="stSelectbox"] > div, [data-testid="stRadio"] {{
-  color: var(--text);
-}}
-hr {{ border-color: var(--border); }}
+hr {{ border-color: color-mix(in srgb, var(--app-text) 18%, transparent); }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -440,10 +413,10 @@ def chart_bar(df, title):
         showlegend=False,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font_color=THEME["text"],
+        font_color=THEME["plot_text"],
         margin=dict(l=8, r=8, t=48, b=8),
         yaxis=dict(
-            gridcolor=THEME["border"],
+            gridcolor=THEME["plot_grid"],
             title="Coverage (%)"
         ),
         xaxis=dict(
@@ -480,7 +453,7 @@ def chart_donut(df, title):
     fig.update_layout(
         title=title,
         paper_bgcolor="rgba(0,0,0,0)",
-        font_color=THEME["text"],
+        font_color=THEME["plot_text"],
         margin=dict(l=8, r=8, t=48, b=8),
         legend=dict(orientation="h", y=-.12)
     )
@@ -503,7 +476,6 @@ def show_image_if_exists(path, caption):
 
 st.sidebar.markdown("## 🌿 Urban Green Intelligence")
 st.sidebar.caption("Putrajaya · Sponge City Planning")
-st.sidebar.caption(f"Active style: {selected_theme_name} · {selected_mode} mode")
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Project dashboard**")
 st.sidebar.caption(
@@ -654,7 +626,7 @@ with tab_overview:
         for split_name in SPLITS
     ])
 
-    st.dataframe(
+    st.table(
         inventory_df,
         use_container_width=True,
         hide_index=True
@@ -769,7 +741,7 @@ with tab_explorer:
                 use_container_width=True
             )
 
-        st.dataframe(
+        st.table(
             df.style.format({
                 "Pixels": "{:,.0f}",
                 "Coverage (%)": "{:.2f}%"
@@ -943,7 +915,7 @@ with tab_ai:
                     use_container_width=True
                 )
 
-            st.dataframe(
+            st.table(
                 prediction_df.style.format({
                     "Pixels": "{:,.0f}",
                     "Coverage (%)": "{:.2f}%"
@@ -1088,7 +1060,7 @@ with tab_coverage:
                     use_container_width=True
                 )
 
-            st.dataframe(
+            st.table(
                 coverage_df.style.format({
                     "Pixels": "{:,.0f}",
                     "Coverage (%)": "{:.2f}%"
@@ -1183,7 +1155,7 @@ with tab_model:
 
             st.markdown("#### Per-class test performance")
 
-            st.dataframe(
+            st.table(
                 class_metrics.style.format({
                     "IoU": "{:.2%}",
                     "Precision": "{:.2%}",
@@ -1237,7 +1209,7 @@ with tab_model:
 
             st.markdown("#### Training experiment comparison")
 
-            st.dataframe(
+            st.table(
                 validation_runs.style.format({
                     "train_ce": "{:.4f}",
                     "val_ce": "{:.4f}",
@@ -1325,7 +1297,7 @@ with tab_model:
             "#### Classes observed in baseline validation predictions"
         )
 
-        st.dataframe(
+        st.table(
             pd.DataFrame(baseline_rows),
             use_container_width=True,
             hide_index=True
