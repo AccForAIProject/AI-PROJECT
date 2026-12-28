@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import json
 
@@ -64,227 +63,35 @@ EXPECTED = {
 }
 
 
-
-# ============================================================
-# ============================================================
-# CUSTOMISABLE COLOUR PALETTE
-# Light/Dark appearance is controlled by Streamlit Settings.
-# ============================================================
-
-THEMES = {
-    "Forest Green": {
-        "accent": "#78B83F", "accent_soft": "#D8EDC2",
-        "hero1": "#174B35", "hero2": "#0E2B21",
-        "plot_grid": "#D5E0D7", "plot_text": "#263A2D",
-    },
-    "Emerald & Ivory": {
-        "accent": "#A9853E", "accent_soft": "#F1E5C9",
-        "hero1": "#17634B", "hero2": "#123B30",
-        "plot_grid": "#DCDDD3", "plot_text": "#2B382F",
-    },
-    "Ocean Teal": {
-        "accent": "#159E96", "accent_soft": "#C8EFEB",
-        "hero1": "#12616A", "hero2": "#143746",
-        "plot_grid": "#D2E2E5", "plot_text": "#243A42",
-    },
-    "Sage & Stone": {
-        "accent": "#718B63", "accent_soft": "#DDE7D5",
-        "hero1": "#586F52", "hero2": "#35483B",
-        "plot_grid": "#DADFD4", "plot_text": "#303C31",
-    },
-    "Midnight Green": {
-        "accent": "#B9874C", "accent_soft": "#F0DFC6",
-        "hero1": "#244B3B", "hero2": "#172B24",
-        "plot_grid": "#D8DED9", "plot_text": "#28372F",
-    },
-}
-
-if "dashboard_theme" not in st.session_state:
-    st.session_state.dashboard_theme = "Forest Green"
-
-st.sidebar.markdown("### Dashboard appearance")
-selected_theme_name = st.sidebar.selectbox(
-    "Colour palette",
-    list(THEMES.keys()),
-    key="dashboard_theme",
-)
-THEME = THEMES[selected_theme_name]
-
-# ============================================================
-# DESIGN
-# ============================================================
-
-st.markdown(f"""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-
-:root {{
-  --accent: {THEME["accent"]};
-  --accent-soft: {THEME["accent_soft"]};
-  --hero1: {THEME["hero1"]};
-  --hero2: {THEME["hero2"]};
-  --plot-grid: {THEME["plot_grid"]};
-  --plot-text: {THEME["plot_text"]};
-  /* Use Streamlit's native theme variables so Settings > Theme controls
-     all foregrounds, surfaces and contrast consistently. */
-  --app-bg: var(--background-color);
-  --app-surface: var(--secondary-background-color);
-  --app-text: var(--text-color);
-  --surface-tint: color-mix(in srgb, var(--accent) 9%, var(--secondary-background-color));
-  --surface-tint-strong: color-mix(in srgb, var(--accent) 16%, var(--secondary-background-color));
-  --theme-border: color-mix(in srgb, var(--accent) 34%, var(--text-color) 12%);
-  --app-primary: var(--primary-color);
-}}
-
-html, body, [class*="css"] {{
-  font-family: 'DM Sans', sans-serif;
-}}
-.stApp {{
-  background: var(--app-bg);
-  color: var(--app-text);
-}}
-.block-container {{
-  padding-top: 1.5rem;
-  padding-bottom: 3rem;
-  max-width: 1600px;
-}}
-[data-testid="stSidebar"] {{
-  background: linear-gradient(180deg, var(--surface-tint-strong), var(--app-surface));
-  border-right: 1px solid var(--theme-border);
-}}
-[data-testid="stSidebar"] * {{
-  color: var(--app-text);
-}}
-[data-testid="stMetric"] {{
-  background: linear-gradient(145deg, var(--surface-tint-strong), var(--app-surface));
-  border: 1px solid var(--theme-border);
-  padding: 17px 18px;
-  border-radius: 16px;
-  box-shadow: 0 5px 18px rgba(0,0,0,.06);
-}}
-[data-testid="stMetricLabel"] {{ color: var(--app-text) !important; opacity: .72; }}
-[data-testid="stMetricValue"] {{
-  color: var(--app-text) !important;
-  font-family: Manrope, sans-serif;
-  font-weight: 800;
-}}
-h1, h2, h3, h4 {{
-  font-family: Manrope, sans-serif;
-  color: var(--app-text);
-  letter-spacing: -.025em;
-}}
-p, label, .stMarkdown, [data-testid="stCaptionContainer"] {{
-  color: var(--app-text);
-}}
-[data-testid="stCaptionContainer"] p {{ opacity: .72; }}
-.hero {{
-  padding: 30px 32px;
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  border-radius: 22px;
-  background: linear-gradient(115deg, var(--hero1), var(--hero2));
-  margin-bottom: 22px;
-  box-shadow: 0 12px 32px rgba(0,0,0,.12);
-}}
-.hero-content {{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}}
-.hero-kicker, .section-kicker {{
-  color: var(--accent-soft);
-  text-transform: uppercase;
-  letter-spacing: .15em;
-  font-size: 11px;
-  font-weight: 700;
-}}
-.hero-title {{
-  color: #FFFFFF !important;
-  font-family: Manrope, sans-serif;
-  font-size: clamp(27px, 3vw, 36px);
-  font-weight: 800;
-  margin: 8px 0 6px;
-}}
-.hero p {{ color: #F0F7F2 !important; margin: 0; max-width: 850px; }}
-.group-label {{
-  color: #FFFFFF;
-  border: 1px solid var(--accent-soft);
-  background: rgba(255,255,255,.10);
-  padding: 9px 14px;
-  border-radius: 10px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  white-space: nowrap;
-}}
-.panel {{
-  background: linear-gradient(145deg, var(--surface-tint), var(--app-surface));
-  border: 1px solid var(--theme-border);
-  border-radius: 17px;
-  padding: 19px 20px;
-  margin: 8px 0 15px;
-  box-shadow: 0 5px 18px rgba(0,0,0,.05);
-}}
-.small-muted {{ color: var(--app-text); opacity: .72; font-size: 13px; }}
-div[data-testid="stTabs"] button {{
-  font-weight: 700;
-  border-radius: 10px 10px 0 0;
-}}
-div[data-testid="stTabs"] button[aria-selected="true"] {{
-  color: var(--accent) !important;
-  border-bottom-color: var(--accent) !important;
-}}
-.stButton button, .stDownloadButton button {{
-  border-radius: 10px;
-  border: 1px solid var(--accent);
-  font-weight: 700;
-  background: color-mix(in srgb, var(--accent) 13%, var(--secondary-background-color));
-  color: var(--text-color);
-}}
-/* Static, non-editable tables: theme-aware and visually integrated. */
-[data-testid="stTable"] {{
-  border: 1px solid var(--theme-border);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--app-surface);
-}}
-[data-testid="stTable"] table {{
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  width: 100%;
-}}
-[data-testid="stTable"] thead th {{
-  background: color-mix(in srgb, var(--accent) 16%, var(--app-surface)) !important;
-  color: var(--app-text) !important;
-  font-weight: 700 !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--app-text) 18%, transparent) !important;
-}}
-[data-testid="stTable"] tbody td {{
-  color: var(--app-text) !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--app-text) 10%, transparent) !important;
-}}
-[data-testid="stTable"] tbody tr:nth-child(even) td {{
-  background: color-mix(in srgb, var(--accent) 5%, var(--app-surface)) !important;
-}}
-[data-testid="stSelectbox"] [data-baseweb="select"] > div {{
-  border-color: var(--theme-border);
-  background: var(--surface-tint);
-}}
-[data-testid="stSelectbox"] [data-baseweb="select"] * {{
-  color: var(--app-text);
-}}
-[data-testid="stRadio"] label, [data-testid="stCheckbox"] label {{
-  color: var(--app-text) !important;
-}}
-hr {{ border-color: var(--theme-border); }}
-</style>
-""", unsafe_allow_html=True)
-
-
 # ============================================================
 # HELPER FUNCTIONS
 # ============================================================
+
+def html_table(data):
+    if isinstance(data, pd.DataFrame):
+        table = data.to_html(index=False, border=0)
+    else:
+        table = data.hide(axis="index").to_html()
+
+    st.html(f'<div class="dash-table">{table}</div>')
+
+
+def style_chart(fig):
+    fig.update_layout(
+        plot_bgcolor="rgba(0,0,0,0)"
+    )
+
+    if T:
+        fig.update_layout(
+            font_color=T[4],
+            title_font_color=T[4],
+            legend_font_color=T[4]
+        )
+        fig.update_xaxes(tickfont_color=T[4])
+        fig.update_yaxes(tickfont_color=T[4], title_font_color=T[4])
+
+    return fig
+
 
 def image_files(folder):
     if not folder or not folder.exists():
@@ -426,12 +233,9 @@ def chart_bar(df, title):
     fig.update_layout(
         title=title,
         showlegend=False,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font_color=THEME["plot_text"],
         margin=dict(l=8, r=8, t=48, b=8),
         yaxis=dict(
-            gridcolor=THEME["plot_grid"],
+            gridcolor="rgba(128,128,128,.25)",
             title="Coverage (%)"
         ),
         xaxis=dict(
@@ -445,7 +249,7 @@ def chart_bar(df, title):
         cliponaxis=False
     )
 
-    return fig
+    return style_chart(fig)
 
 
 def chart_donut(df, title):
@@ -467,13 +271,11 @@ def chart_donut(df, title):
 
     fig.update_layout(
         title=title,
-        paper_bgcolor="rgba(0,0,0,0)",
-        font_color=THEME["plot_text"],
         margin=dict(l=8, r=8, t=48, b=8),
         legend=dict(orientation="h", y=-.12)
     )
 
-    return fig
+    return style_chart(fig)
 
 
 def show_image_if_exists(path, caption):
@@ -497,6 +299,78 @@ st.sidebar.caption(
     "Explore land-cover segmentation, coverage statistics "
     "and model evaluation."
 )
+
+
+# ============================================================
+# DESIGN
+# ============================================================
+
+# page, sidebar, card, border, text, accent
+THEMES = {
+    "Match light/dark menu": None,
+    "Emerald": ("#0b1a15", "#0f261e", "#143127", "#2c5644", "#ecf8f0", "#6fdc9c"),
+    "Ocean": ("#0a1724", "#0e2134", "#132b42", "#284a6b", "#eaf4fd", "#62baf5"),
+    "Sand": ("#faf6ee", "#f1e9da", "#fffdf8", "#d8cbb2", "#33291b", "#8a5a12"),
+    "Lavender": ("#f7f5fd", "#ece8fa", "#ffffff", "#cfc6ec", "#282243", "#5b45b8"),
+}
+
+theme_name = st.sidebar.selectbox("Design style", list(THEMES), key="design_style")
+T = THEMES[theme_name]
+
+if T:
+    page, side, card, line, text, accent = T
+else:
+    # Inherit Streamlit's own colours, so the ⋮ menu light/dark switch works instantly
+    page = side = None
+    card = "color-mix(in srgb, currentColor 4%, transparent)"
+    line = "color-mix(in srgb, currentColor 16%, transparent)"
+    text = "inherit"
+    accent = "#2e9e68"
+
+css = f"""
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+html, body, .stApp {{ font-family: 'DM Sans', sans-serif; }}
+h1, h2, h3, .hero-title {{ font-family: Manrope, sans-serif; letter-spacing: -.035em; }}
+.block-container {{ padding-top: 3.5rem; padding-bottom: 3rem; max-width: 1600px; }}
+.hero, .panel, [data-testid="stMetric"], .dash-table {{
+    background: {card}; border: 1px solid {line}; border-radius: 15px;
+}}
+.hero {{ padding: 27px 30px; margin-bottom: 20px; }}
+.hero-content {{ display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }}
+.hero-kicker, .section-kicker {{ color: {accent}; font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }}
+.hero-title {{ font-size: 32px; font-weight: 800; margin: 7px 0 5px; }}
+.hero p {{ margin: 0; max-width: 850px; opacity: .8; }}
+.group-label {{ color: {accent}; border: 1px solid {accent}; padding: 8px 13px; border-radius: 9px; font-size: 12px; font-weight: 700; }}
+.panel {{ padding: 17px 19px; margin: 8px 0 15px; }}
+.small-muted {{ font-size: 13px; opacity: .75; }}
+[data-testid="stMetric"] {{ padding: 17px 18px; }}
+.dash-table {{ overflow: auto; max-height: 420px; margin-bottom: 12px; }}
+.dash-table table {{ width: 100%; border-collapse: collapse; color: {text}; font-size: 14px; margin: 0; }}
+.dash-table th, .dash-table td {{ padding: 10px 14px; text-align: left; border: 0; border-bottom: 1px solid {line}; }}
+.dash-table th {{ color: {accent}; font-weight: 700; }}
+.dash-table tr:last-child td {{ border-bottom: 0; }}
+"""
+
+if T:
+    css += f"""
+.stApp, [data-testid="stHeader"] {{ background: {page}; color: {text}; }}
+[data-testid="stSidebar"] {{ background: {side}; border-right: 1px solid {line}; }}
+.stApp :is(h1, h2, h3, h4, p, li, label, summary),
+[data-testid="stSidebar"] :is(h1, h2, p, label),
+[data-testid="stMetricValue"], [data-testid="stHeader"] button {{ color: {text}; }}
+.stApp .hero-kicker, .stApp .section-kicker {{ color: {accent}; }}
+[data-baseweb="select"] > div, [data-testid="stSelectbox"] div:has(> input),
+[data-baseweb="popover"] ul, [role="listbox"], [role="option"],
+.stDownloadButton button, [data-testid="stExpander"] details {{
+    background: {card}; color: {text}; border-color: {line};
+}}
+[data-baseweb="popover"] > div, [role="listbox"] {{ background: {side}; }}
+[data-baseweb="select"] *, [data-testid="stSelectbox"] :is(input, svg), [role="option"] * {{ color: {text}; }}
+[role="option"]:hover {{ background: {line}; }}
+[data-testid="stTabs"] [aria-selected="true"] p {{ color: {accent}; }}
+"""
+
+st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
 # ============================================================
@@ -641,7 +515,9 @@ with tab_overview:
         for split_name in SPLITS
     ])
 
-    st.table(inventory_df)
+    html_table(
+        inventory_df
+        )
 
     st.markdown("#### Land-cover classification")
 
@@ -752,10 +628,12 @@ with tab_explorer:
                 use_container_width=True
             )
 
-        st.table(df.style.format({
-            "Pixels": "{:,.0f}",
-            "Coverage (%)": "{:.2f}%"
-        }))
+        html_table(
+            df.style.format({
+                "Pixels": "{:,.0f}",
+                "Coverage (%)": "{:.2f}%"
+            })
+        )
 
         st.caption(
             f"Valid labelled pixels: {valid_pixels:,}. "
@@ -922,10 +800,12 @@ with tab_ai:
                     use_container_width=True
                 )
 
-            st.table(prediction_df.style.format({
-                "Pixels": "{:,.0f}",
-                "Coverage (%)": "{:.2f}%"
-            }))
+            html_table(
+                prediction_df.style.format({
+                    "Pixels": "{:,.0f}",
+                    "Coverage (%)": "{:.2f}%"
+                })
+        )
 
             if model_choice == "Tuned model" and split_ai == "test":
                 st.caption(
@@ -1063,10 +943,12 @@ with tab_coverage:
                     use_container_width=True
                 )
 
-            st.table(coverage_df.style.format({
-                "Pixels": "{:,.0f}",
-                "Coverage (%)": "{:.2f}%"
-            }))
+            html_table(
+                coverage_df.style.format({
+                    "Pixels": "{:,.0f}",
+                    "Coverage (%)": "{:.2f}%"
+                })
+        )
 
             csv_data = coverage_df.to_csv(
                 index=False
@@ -1154,14 +1036,16 @@ with tab_model:
 
             st.markdown("#### Per-class test performance")
 
-            st.table(class_metrics.style.format({
-                "IoU": "{:.2%}",
-                "Precision": "{:.2%}",
-                "Recall": "{:.2%}",
-                "F1-score": "{:.2%}",
-                "Truth": "{:,.0f}",
-                "Predicted": "{:,.0f}"
-            }))
+            html_table(
+                class_metrics.style.format({
+                    "IoU": "{:.2%}",
+                    "Precision": "{:.2%}",
+                    "Recall": "{:.2%}",
+                    "F1-score": "{:.2%}",
+                    "Truth": "{:,.0f}",
+                    "Predicted": "{:,.0f}"
+                })
+        )
 
             st.caption(
                 "Class-level scores are reported as supplied "
@@ -1204,15 +1088,17 @@ with tab_model:
 
             st.markdown("#### Training experiment comparison")
 
-            st.table(validation_runs.style.format({
-                "train_ce": "{:.4f}",
-                "val_ce": "{:.4f}",
-                "mIoU": "{:.2%}",
-                "Precision": "{:.2%}",
-                "Recall": "{:.2%}",
-                "F1": "{:.2%}",
-                "PixelAccuracy": "{:.2%}"
-            }))
+            html_table(
+                validation_runs.style.format({
+                    "train_ce": "{:.4f}",
+                    "val_ce": "{:.4f}",
+                    "mIoU": "{:.2%}",
+                    "Precision": "{:.2%}",
+                    "Recall": "{:.2%}",
+                    "F1": "{:.2%}",
+                    "PixelAccuracy": "{:.2%}"
+                })
+        )
 
     else:
         st.warning(
@@ -1288,7 +1174,9 @@ with tab_model:
             "#### Classes observed in baseline validation predictions"
         )
 
-        st.table(pd.DataFrame(baseline_rows))
+        html_table(
+            pd.DataFrame(baseline_rows)
+        )
 
     else:
         st.caption(
