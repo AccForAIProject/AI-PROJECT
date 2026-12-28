@@ -1,0 +1,22 @@
+{
+  "completed_epochs": 3,
+  "best_epoch": 2,
+  "best_validation_loss": 0.6590829061777964,
+  "first_train_loss": 1.1766586076867311,
+  "last_train_loss": 0.7778055867005469,
+  "parameters": 485853,
+  "total_epoch_seconds": 447.1091931999981,
+  "validation_predictions": 304,
+  "observed_predicted_ids": [
+    0,
+    2,
+    3
+  ],
+  "missing_predicted_classes": [
+    "Water",
+    "Bare soil"
+  ],
+  "mapping_source": "Corrected grouping based on raw-ID/image visual review",
+  "status": "Retrained initial baseline with corrected category mapping; original annotation omissions and coarse boundaries remain",
+  "checkpoint_sha256": "8a2ee4bce23905a8a8b348797c1f0d0213ae5517e4ce43650cdc77d234d17ef5"
+}

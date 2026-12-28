@@ -1,0 +1,64 @@
+{
+  "train": {
+    "images": 1392,
+    "masks": 1392,
+    "unmatched": [],
+    "invalid_shapes": [],
+    "source_images": 87,
+    "raw_pixel_counts": {
+      "1": 32051491,
+      "2": 9205534,
+      "3": 9259372,
+      "4": 9329932,
+      "5": 1261740,
+      "6": 26171655,
+      "7": 3946388
+    }
+  },
+  "validation": {
+    "images": 304,
+    "masks": 304,
+    "unmatched": [],
+    "invalid_shapes": [],
+    "source_images": 19,
+    "raw_pixel_counts": {
+      "1": 7974525,
+      "2": 2339709,
+      "3": 2438913,
+      "4": 703318,
+      "5": 1827,
+      "6": 6183957,
+      "7": 280695
+    }
+  },
+  "test": {
+    "images": 304,
+    "masks": 304,
+    "unmatched": [],
+    "invalid_shapes": [],
+    "source_images": 19,
+    "raw_pixel_counts": {
+      "1": 6318426,
+      "2": 3013607,
+      "3": 1951718,
+      "4": 3042606,
+      "5": 94064,
+      "6": 4566511,
+      "7": 936012
+    }
+  },
+  "overlap": {
+    "train_validation": {
+      "source_names": 0,
+      "identical_images": 0
+    },
+    "train_test": {
+      "source_names": 0,
+      "identical_images": 0
+    },
+    "validation_test": {
+      "source_names": 0,
+      "identical_images": 0
+    }
+  }
+}

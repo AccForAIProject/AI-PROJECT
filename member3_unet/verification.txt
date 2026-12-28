@@ -1,0 +1,19 @@
+Corrected Member 3 package verification
+
+PASS: corrected grouping reviewed using representative training images for every raw ID.
+PASS: corrected mapping mechanics: 1..7 -> [255,3,2,1,4,0,0].
+PASS: all 2,000 converted masks exported with size 256x256 and values 0-4 or 255.
+PASS: original dataset files unchanged; raw-ID source used for training.
+PASS: synthetic masked-loss/backpropagation smoke test.
+PASS: actual corrected training completed for three full epochs, 174 training and 38 validation batches per epoch.
+PASS: new best checkpoint saved and reloaded for inference.
+PASS: all 304 validation class-ID maps have expected shape and ID range, with matching colour maps and legend.
+PASS: notebook code cells compile and embed the corrected mapping and implementation.
+PASS: final report PDF rendered in PyMuPDF and every page visually reviewed.
+PASS: previous incorrectly mapped checkpoint and outputs excluded from the active package.
+
+Best epoch: 2; validation loss: 0.65908291.
+Observed validation predicted IDs: [0, 2, 3].
+No test-set evaluation, final accuracy, GPU or live Colab execution is claimed.
+Original export dictionary not obtained; vegetation subtype ordering remains unverified.
+Coarse polygons and mixed ignored background remain annotation limitations.

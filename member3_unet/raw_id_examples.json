@@ -1,0 +1,100 @@
+{
+  "1": [
+    [
+      65536,
+      "Putrajaya_4-8_x256_y0.png"
+    ],
+    [
+      65536,
+      "Putrajaya_2-6_x0_y256.png"
+    ],
+    [
+      65536,
+      "Putrajaya2_6-8_x256_y768.png"
+    ]
+  ],
+  "2": [
+    [
+      65536,
+      "Putrajaya_3-8_x512_y512.png"
+    ],
+    [
+      54482,
+      "Putrajaya_3-8_x512_y768.png"
+    ],
+    [
+      54029,
+      "Putrajaya_6-5_x256_y0.png"
+    ]
+  ],
+  "3": [
+    [
+      52770,
+      "Putrajaya2_3-8_x512_y768.png"
+    ],
+    [
+      52399,
+      "Putrajaya_2-8_x512_y512.png"
+    ],
+    [
+      48946,
+      "Putrajaya2_3-8_x256_y768.png"
+    ]
+  ],
+  "4": [
+    [
+      65536,
+      "Putrajaya2_8-7_x768_y256.png"
+    ],
+    [
+      65536,
+      "Putrajaya2_8-7_x0_y768.png"
+    ],
+    [
+      65536,
+      "Putrajaya2_7-7_x256_y768.png"
+    ]
+  ],
+  "5": [
+    [
+      65536,
+      "Putrajaya_1-8_x256_y256.png"
+    ],
+    [
+      65536,
+      "Putrajaya_1-8_x0_y512.png"
+    ],
+    [
+      65536,
+      "Putrajaya_1-8_x0_y256.png"
+    ]
+  ],
+  "6": [
+    [
+      65536,
+      "Putrajaya_6-1_x768_y256.png"
+    ],
+    [
+      65536,
+      "Putrajaya_6-1_x768_y0.png"
+    ],
+    [
+      65536,
+      "Putrajaya_6-1_x512_y0.png"
+    ]
+  ],
+  "7": [
+    [
+      65536,
+      "Putrajaya_2-8_x0_y512.png"
+    ],
+    [
+      65536,
+      "Putrajaya_2-5_x256_y768.png"
+    ],
+    [
+      65536,
+      "Putrajaya_1-1_x0_y768.png"
+    ]
+  ]
+}

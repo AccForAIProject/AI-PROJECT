@@ -1,0 +1,77 @@
+{
+  "classes": [
+    "Vegetation / Green space",
+    "Water bodies",
+    "Roads / Impervious surfaces",
+    "Buildings",
+    "Bare soil"
+  ],
+  "colors": [
+    [
+      34,
+      139,
+      34
+    ],
+    [
+      40,
+      120,
+      220
+    ],
+    [
+      130,
+      130,
+      130
+    ],
+    [
+      220,
+      60,
+      60
+    ],
+    [
+      190,
+      145,
+      85
+    ]
+  ],
+  "id_range": [
+    0,
+    4
+  ],
+  "checkpoint": "outputs/member3_unet/runs/corrected_initial/best_model.pt",
+  "mapping_config": {
+    "confirmed_by_team": false,
+    "reviewed_for_training": true,
+    "status": "Corrected five-class grouping based on direct raw-ID/image review. Original export dictionary not independently obtained.",
+    "raw_to_target": {
+      "1": 255,
+      "2": 3,
+      "3": 2,
+      "4": 1,
+      "5": 4,
+      "6": 0,
+      "7": 0
+    },
+    "target_classes": {
+      "0": "Vegetation / Green space",
+      "1": "Water bodies",
+      "2": "Roads / Impervious surfaces",
+      "3": "Buildings",
+      "4": "Bare soil"
+    },
+    "raw_names": {
+      "1": "Background / mixed unlabelled surfaces",
+      "2": "Buildings",
+      "3": "Roads",
+      "4": "Water",
+      "5": "Bare / barren land",
+      "6": "Vegetation subtype A",
+      "7": "Vegetation subtype B"
+    },
+    "ignore_index": 255,
+    "legend_source": "Visual audit of representative training patches for every raw ID; see Label_Mapping_Review.md and raw_label_evidence figures.",
+    "vegetation_policy": "Both IDs 6 and 7 visibly contain vegetation and are merged. Forest/agriculture subtype ordering remains unverified and is unnecessary for this five-class grouping.",
+    "background_policy": "Ignore raw ID 1; mixed surfaces include grass, parking, construction and other unlabelled objects. Do not automatically assign them to vegetation or roads.",
+    "annotation_limitations": "Corrects category interpretation only. Existing coarse boundaries, omissions and unlabelled grass remain; complete green-space assessment requires annotation review."
+  },
+  "note": "These are predictions. Unknown/background is not an output class."
+}

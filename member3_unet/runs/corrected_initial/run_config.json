@@ -1,0 +1,55 @@
+{
+  "command": "train",
+  "data": "C:/Users/aqili/Downloads/DeepEarthMY_Putrajaya_Dataset/DeepEarthMY_Putrajaya_Dataset",
+  "mapping": {
+    "confirmed_by_team": false,
+    "reviewed_for_training": true,
+    "status": "Corrected five-class grouping based on direct raw-ID/image review. Original export dictionary not independently obtained.",
+    "raw_to_target": {
+      "1": 255,
+      "2": 3,
+      "3": 2,
+      "4": 1,
+      "5": 4,
+      "6": 0,
+      "7": 0
+    },
+    "target_classes": {
+      "0": "Vegetation / Green space",
+      "1": "Water bodies",
+      "2": "Roads / Impervious surfaces",
+      "3": "Buildings",
+      "4": "Bare soil"
+    },
+    "raw_names": {
+      "1": "Background / mixed unlabelled surfaces",
+      "2": "Buildings",
+      "3": "Roads",
+      "4": "Water",
+      "5": "Bare / barren land",
+      "6": "Vegetation subtype A",
+      "7": "Vegetation subtype B"
+    },
+    "ignore_index": 255,
+    "legend_source": "Visual audit of representative training patches for every raw ID; see Label_Mapping_Review.md and raw_label_evidence figures.",
+    "vegetation_policy": "Both IDs 6 and 7 visibly contain vegetation and are merged. Forest/agriculture subtype ordering remains unverified and is unnecessary for this five-class grouping.",
+    "background_policy": "Ignore raw ID 1; mixed surfaces include grass, parking, construction and other unlabelled objects. Do not automatically assign them to vegetation or roads.",
+    "annotation_limitations": "Corrects category interpretation only. Existing coarse boundaries, omissions and unlabelled grass remain; complete green-space assessment requires annotation review."
+  },
+  "out": "outputs/member3_unet/runs/corrected_initial",
+  "epochs": 3,
+  "batch_size": 8,
+  "lr": 0.001,
+  "base": 8,
+  "seed": 42,
+  "threads": 4,
+  "device": "cpu",
+  "torch_version": "2.16.0+cpu",
+  "cpu_threads": 4,
+  "train_pairs": 1392,
+  "validation_pairs": 304,
+  "parameters": 485853,
+  "normalization": "uint8 RGB / 255",
+  "augmentation": "none",
+  "pretrained": false
+}
