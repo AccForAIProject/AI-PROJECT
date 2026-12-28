@@ -1,5 +1,8 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 streamlit
-numpy
 pandas
-Pillow
+numpy
+pillow
 plotly
+jinja2
+torch
