@@ -1344,7 +1344,7 @@ with tab_model:
 
         d.metric(
             "Model parameters",
-            f"{summary.get('parameters', 0) / 1000:.0f}K"
+            f"{summary.get('parameters', 0):,}"
         )
 
     else:
